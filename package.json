@@ -1,0 +1,62 @@
+{
+  "name": "private-lan-indian-rummy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private LAN Indian 13-card Rummy desktop host with browser clients.",
+  "main": "electron/main.js",
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently \"npm run server\" \"npm run client\" \"npm run electron:dev\"",
+    "server": "node backend/server.js",
+    "client": "vite --host 0.0.0.0 --config frontend/vite.config.mjs",
+    "electron:dev": "wait-on http://localhost:5173/api/health && electron .",
+    "build": "vite build --config frontend/vite.config.mjs",
+    "start": "node backend/server.js",
+    "electron": "electron .",
+    "dist": "npm run build && electron-builder",
+    "test": "node tests/game.test.js && node tests/declare.test.js && node tests/settings.test.js && node tests/delete.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "framer-motion": "^11.15.0",
+    "helmet": "^8.0.0",
+    "morgan": "^1.10.0",
+    "pdfkit": "^0.15.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "local.rummy.lan",
+    "productName": "Thoti Gang Atalu",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "backend/**/*",
+      "frontend/dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}

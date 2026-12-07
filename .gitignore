@@ -1,0 +1,11 @@
+node_modules/
+dist/
+backend/data/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+.env
+*.log
+.DS_Store
+graphify-out/
